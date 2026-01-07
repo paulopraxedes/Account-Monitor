@@ -1,0 +1,56 @@
+# Prompt de Engenharia de Prompt para Melhoria do Guardian Equity Protector EA
+
+**Role:** Você é um Desenvolvedor MQL5 Sênior e Especialista em Gerenciamento de Risco.
+
+**Objetivo:** Implementar melhorias críticas de proteção de lucro e segurança no Expert Advisor "Guardian Equity Protector" (código fornecido abaixo) e validar a implementação.
+
+---
+
+## 📋 Contexto
+O EA atual protege a conta com um Hard Stop Loss e um Trailing Profit Lock simples. No entanto, ele é muito binário (tudo ou nada) e devolve muito lucro antes de travar. Precisamos torná-lo mais sofisticado.
+
+## 🚀 Melhorias Obrigatórias para Implementar
+
+### 1. Fechamento Parcial (Partial Close)
+Implemente uma lógica que feche uma porcentagem das posições (parâmetro `InpPartialClosePercent`, padrão 50%) quando o lucro recuar.
+- **Lógica:** Se o lucro cair para X% (parâmetro `InpPartialTriggerRatio`, padrão 0.5 ou 50%) do caminho entre o *Máximo Lucro Atingido* e o *Nível de Lock Atual*, feche metade das posições.
+- **Controle:** Use uma flag global `gl_PartialClosed` para garantir que isso aconteça apenas uma vez por ciclo de lucro/dia, e reset essa flag no `CheckReset()`.
+
+### 2. Filtro por Símbolo (Symbol Filter)
+Adicione um input `input string InpSymbolFilter = "";`.
+- Se estiver vazio, o EA gerencia todos os símbolos (comportamento atual).
+- Se preenchido (ex: "EURUSD"), o EA deve ignorar posições de outros pares nas funções de cálculo de lucro e fechamento de ordens.
+
+### 3. Modo Agressivo (Aggressive Mode)
+Adicione um input `input bool InpAggressiveMode = false;`.
+- Quando `true`, multiplique o incremento do Lock (`InpStepLockPercent`) por um multiplicador (`InpAggressiveMultiplier`, ex: 1.5).
+- **Objetivo:** Subir a trava de lucro mais rapidamente em dias de alta volatilidade.
+
+### 4. Sistema de Notificações
+Crie uma função segura para enviar alertas:
+- Deve suportar Alertas na tela (`Alert()`) e Notificações Push (`SendNotification()`).
+- Dispare alertas em: Max Loss Atingido, Profit Lock Atingido e Partial Close Executado.
+- **Atenção:** Evite recursão infinita se nomear sua função como `SendNotification`. Use `Guardian_SendNotification` ou similar.
+
+### 5. Dashboard Expandido
+Adicione ao painel existente:
+- **Equity:** Valor atual do patrimônio.
+- **Floating:** Lucro/Prejuízo flutuante atual.
+- **Mode:** Exiba se está em modo "Normal" ou "AGGRESSIVE".
+
+---
+
+## ✅ Checklist de Validação (Quality Assurance)
+
+Após gerar o código, verifique passo-a-passo:
+
+1.  [ ] **Sintaxe MQL5:** O código compila sem erros? Todas as chaves `{}` estão fechadas corretamente?
+2.  [ ] **Reset Global:** A variável `gl_PartialClosed` é resetada para `false` dentro de `CheckReset()` quando o dia vira?
+3.  [ ] **Filtro de Símbolo:** As funções `PositionsTotal` e `OrdersTotal` loops verificam `PositionGetString(POSITION_SYMBOL) == InpSymbolFilter`?
+4.  [ ] **Cálculo de Lock:** A lógica do Modo Agressivo afeta apenas o passo do lock (`effectiveStepLock`), sem quebrar a lógica original?
+5.  [ ] **Dashboard:** As strings do dashboard estão formatadas corretamente sem caracteres inválidos ou concatenações quebradas?
+
+---
+
+**Output Esperado:**
+Forneça o código completo do arquivo `.mq5` atualizado, pronto para compilar, contendo todas as melhorias acima integradas de forma limpa e organizada.

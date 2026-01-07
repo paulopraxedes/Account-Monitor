@@ -1,0 +1,34 @@
+; --- Guardian Equity Protector: AGGRESSIVE ---
+; Recommended for high volatility / news events
+; Uses Aggressive Mode to lock profits faster once moving
+
+; Risk Management
+InpMaxLossPercent=10.0
+InpStartTrailPercent=3.0
+InpStepProfitPercent=2.0
+InpStepLockPercent=1.5
+InpInitialLockPercent=2.0
+
+; Filter Settings
+InpMagicNumber=0
+InpSymbolFilter=
+
+; Advanced Protection
+InpEnablePartialClose=1
+InpPartialClosePercent=50.0
+InpPartialTriggerRatio=0.5
+
+; Aggressive Mode
+InpAggressiveMode=1
+InpAggressiveMultiplier=1.5
+
+; Notifications
+InpEnableAlerts=1
+InpEnablePushNotif=1
+
+; Dashboard Settings
+InpBgColor=0
+InpTextColor=16119285
+InpPositiveColor=3329330
+InpNegativeColor=255
+InpFontSize=10

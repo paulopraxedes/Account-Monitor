@@ -1,0 +1,34 @@
+; --- Guardian Equity Protector: CONSERVATIVE ---
+; Recommended for low volatility or capital preservation
+; Locks profit very early and keeps tight stops
+
+; Risk Management
+InpMaxLossPercent=5.0
+InpStartTrailPercent=1.5
+InpStepProfitPercent=1.0
+InpStepLockPercent=0.8
+InpInitialLockPercent=1.0
+
+; Filter Settings
+InpMagicNumber=0
+InpSymbolFilter=
+
+; Advanced Protection
+InpEnablePartialClose=1
+InpPartialClosePercent=50.0
+InpPartialTriggerRatio=0.5
+
+; Aggressive Mode
+InpAggressiveMode=0
+InpAggressiveMultiplier=1.5
+
+; Notifications
+InpEnableAlerts=1
+InpEnablePushNotif=1
+
+; Dashboard Settings
+InpBgColor=0
+InpTextColor=16119285
+InpPositiveColor=3329330
+InpNegativeColor=255
+InpFontSize=10
