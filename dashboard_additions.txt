@@ -1,5 +1,0 @@
-   
-   // Additional Metrics
-   CreateLabel("Guardian_Equity", "Equity: $0.00", 20, 150, InpTextColor, 9);
-   CreateLabel("Guardian_Floating", "Floating: $0.00", 20, 170, InpTextColor, 9);
-   CreateLabel("Guardian_Mode", "Mode: Normal", 20, 190, clrGray, 9);

@@ -1,9 +1,9 @@
 //+------------------------------------------------------------------+
 //|                                    Guardian_Equity_Protector.mq5 |
-//|                               Copyright 2025, Antigravity Agent  |
+//|                               Copyright 2025, Paulo Praxedes  |
 //|                                       https://www.mql5.com       |
 //+------------------------------------------------------------------+
-#property copyright "Copyright 2025, Antigravity Agent"
+#property copyright "Copyright 2025, Paulo Praxedes"
 #property link      "https://www.mql5.com"
 #property version   "1.00"
 #property strict
@@ -83,7 +83,8 @@ struct EAStats
 //+------------------------------------------------------------------+
 int OnInit()
   {
-   // Initialize Balance
+   // Initialize Balance and Reset Time
+   gl_LastResetTime = iTime(NULL, PERIOD_D1, 0);
    gl_InitialBalance = GetStartOfDayBalance();
 
    // Create Dashboard
@@ -241,6 +242,9 @@ void CheckReset()
          GenerateDailyReport(gl_LastResetTime, gl_LastResetTime, today, "End of Trading Session");
         }
       
+      // Force Enable AutoTrading for the new day
+      SetAlgoTrading(true);
+
       gl_LastResetTime = today;
       gl_InitialBalance = GetStartOfDayBalance();
       gl_MaxProfitPercent = -99999.0;
